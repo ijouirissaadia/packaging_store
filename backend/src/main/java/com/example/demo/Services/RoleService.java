@@ -2,6 +2,7 @@ package com.example.demo.Services;
 
 
 import com.example.demo.Models.Role;
+import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.RoleRepository;
 
 import org.springframework.stereotype.Service;
@@ -34,9 +35,9 @@ public class RoleService {
         return roleRepository
                 .findByName(roleName)
                 .orElseThrow(() ->
-                        new RuntimeException(
-                                "Role not found : " + roleName
-                        ));
+        new ResourceNotFoundException(
+                "Role not found : " + roleName
+        ));
     }
 
 }

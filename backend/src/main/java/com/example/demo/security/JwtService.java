@@ -2,6 +2,8 @@ package com.example.demo.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -55,4 +57,26 @@ public class JwtService {
         .getBody()
         .getSubject();
     }
+
+
+
+    public boolean isTokenValid(String token, UserDetails userDetails) {
+
+    String email = extractEmail(token);
+
+    return email.equals(userDetails.getUsername())
+            && !isTokenExpired(token);
+}
+
+private boolean isTokenExpired(String token) {
+
+    Date expiration = Jwts.parserBuilder()
+            .setSigningKey(secretKey)
+            .build()
+            .parseClaimsJws(token)
+            .getBody()
+            .getExpiration();
+
+    return expiration.before(new Date());
+}
 }

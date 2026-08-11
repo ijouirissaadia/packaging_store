@@ -18,6 +18,12 @@ public class RegisterRequest {
     @NotBlank
     private String password;
 
+
+@NotBlank
+private String phoneNumber;
+
+
+
     // Getters and Setters
 
     public String getFullName() {
@@ -42,5 +48,13 @@ public class RegisterRequest {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 }
